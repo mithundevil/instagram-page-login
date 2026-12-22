@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Instagram Educational Login Demo — a static HTML, CSS, and Vanilla JavaScript UI demonstration with no backend or credential storage." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Instagram Login Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Persistent Educational Demo Banner -->
+  <header class="demo-banner" role="banner" aria-label="Educational demonstration notice">
+    <div class="demo-banner__inner">
+      <svg class="demo-banner__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>
+        <strong>Educational Demo Only:</strong> This is not Instagram. Do not enter real passwords or personal
+        credentials.
+      </span>
+    </div>
+  </header>
+
+  <main class="page-wrapper" id="main-content">
+    <section class="auth-shell" aria-labelledby="brand-heading">
+      <!-- Primary Login Card -->
+      <div class="card card--login">
+        <!-- Original Demo Brand Heading -->
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="44" height="44" fill="none">
+              <defs>
+                <linearGradient id="snaploopGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f09433" />
+                  <stop offset="25%" stop-color="#e6683c" />
+                  <stop offset="50%" stop-color="#dc2743" />
+                  <stop offset="75%" stop-color="#cc2366" />
+                  <stop offset="100%" stop-color="#bc1888" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="36" height="36" rx="11" stroke="url(#snaploopGradient)" stroke-width="3" />
+              <path d="M14 20c0-3.314 2.686-6 6-6s6 2.686 6 6-2.686 6-6 6" stroke="url(#snaploopGradient)"
+                stroke-width="3" stroke-linecap="round" />
+              <circle cx="29" cy="11" r="2" fill="#dc2743" />
+            </svg>
+          </div>
+          <div class="brand__title-row">
+            <h1 id="brand-heading" class="brand__name">Instagram</h1>
+            <!-- <span class="demo-badge">DEMO</span> -->
+          </div>
+          <p class="brand__tagline">Frontend UI &amp; Form Validation Showcase</p>
+        </div>
+
+        <!-- Inline Disclaimer Notice -->
+        <div class="disclaimer-box" role="note" aria-label="No credential storage disclaimer">
+          <svg class="disclaimer-box__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <p>
+            No backend, no login API, and no storage. Entered values are validated locally and the password is discarded
+            immediately.
+          </p>
+        </div>
+
+        <!-- Demo Login Form -->
+        <form id="demo-login-form" class="login-form" novalidate autocomplete="off">
+          <!-- Username Field -->
+          <div class="field">
+            <label for="username" class="field__label">Demo Username</label>
+            <div class="field__control">
+              <span class="field__leading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input type="text" id="username" name="demo_username" class="field__input" placeholder="e.g. demo_user_01"
+                autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"
+                aria-describedby="username-error username-hint" required />
+            </div>
+            <p id="username-hint" class="field__hint">
+              Use a fictional handle (3–30 chars: letters, numbers, dots, or underscores).
+            </p>
+            <p id="username-error" class="field__error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Password Field -->
+          <div class="field">
+            <label for="password" class="field__label">Demo Password</label>
+            <div class="field__control">
+              <span class="field__leading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input type="password" id="password" name="demo_password" class="field__input field__input--with-toggle"
+                placeholder="Enter a fake demo password" autocomplete="new-password" aria-describedby="password-error"
+                required />
+              <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password"
+                aria-controls="password" aria-pressed="false">
+                <span class="password-toggle__text">Show</span>
+              </button>
+            </div>
+            <p id="password-error" class="field__error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Quick Fill Sample Data Helper -->
+          <div class="helper-row">
+            <button type="button" id="fill-sample-btn" class="sample-chip">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              Fill sample demo values
+            </button>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="login-btn" class="btn btn--primary">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span class="btn__label">Log in (Demo)</span>
+          </button>
+
+          <!-- Status / Success Notification Area -->
+          <div id="form-status" class="status-banner" role="status" aria-live="polite" hidden>
+            <div class="status-banner__content">
+              <svg class="status-banner__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <div class="status-banner__text">
+                <strong id="status-title">Demo submission complete</strong>
+                <p id="status-message"></p>
+                <a id="whatsapp-fallback-link" class="status-banner__link" href="https://wa.me/918148073108"
+                  target="_blank" rel="noopener noreferrer" hidden>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                    </path>
+                  </svg>
+                  Open WhatsApp notification manually
+                </a>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Divider with OR -->
+        <div class="divider" role="separator" aria-label="OR">
+          <span class="divider__line"></span>
+          <span class="divider__text">OR</span>
+          <span class="divider__line"></span>
+        </div>
+
+        <!-- WhatsApp Demo Event Info Button -->
+        <button type="button" id="whatsapp-preview-btn" class="btn btn--secondary">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+            </path>
+          </svg>
+          <span>Send generic demo notice via WhatsApp</span>
+        </button>
+
+        <!-- Forgot Password (Demo Only) -->
+        <div class="forgot-row">
+          <button type="button" id="forgot-password-btn" class="text-link">
+            Forgot password? <span class="text-link__tag">(demo only)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sign-up Card (Demo Only) -->
+      <div class="card card--signup">
+        <p class="signup-prompt">
+          Don't have a demo account?
+          <button type="button" id="signup-btn" class="text-link text-link--accent">
+            Sign up (demo)
+          </button>
+        </p>
+      </div>
+
+      <!-- Privacy Note Pill -->
+      <div class="privacy-summary" aria-label="What happens on submit">
+        <span class="privacy-summary__dot" aria-hidden="true"></span>
+        <span>WhatsApp Click-to-Chat opens a prefilled generic event message — you must press Send manually.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Educational Disclaimer -->
+  <footer class="footer" role="contentinfo">
+    <nav class="footer__links" aria-label="Demo information links">
+      <button type="button" class="footer__link" data-modal-target="about-demo">About Demo</button>
+      <button type="button" class="footer__link" data-modal-target="privacy-demo">Privacy &amp; Safety</button>
+      <button type="button" class="footer__link" data-modal-target="whatsapp-demo">WhatsApp Flow</button>
+    </nav>
+    <p class="footer__copy">
+      <strong>SnapLoop Educational Demo</strong> &middot; Built with HTML5, CSS3 &amp; Vanilla JavaScript.
+      Not affiliated with, endorsed by, or connected to Instagram or Meta Platforms, Inc.
+    </p>
+    <p class="footer__sub">
+      No credentials are collected, stored, or transmitted. Static frontend showcase &copy; <span
+        id="current-year"></span>.
+    </p>
+  </footer>
+
+  <!-- Reusable Accessible Modal -->
+  <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal="true"></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__header">
+        <h2 id="modal-title" class="modal__title">Information</h2>
+        <button type="button" id="modal-close-btn" class="modal__close" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal__body"></div>
+      <div class="modal__footer">
+        <button type="button" id="modal-ok-btn" class="btn btn--primary btn--compact">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
